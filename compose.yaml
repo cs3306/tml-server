@@ -1,12 +1,6 @@
 services:
   tml:
-    build:
-      context: .
-      args:
-        TML_VERSION: ${TML_VERSION:-latest}
-        TML_UID: ${TML_UID:-1000}
-        TML_GID: ${TML_GID:-1000}
-    image: tml-local
+    image: cs3306/tml-server:latest
     container_name: tml
     restart: unless-stopped
     stop_grace_period: 60s
