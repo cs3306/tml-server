@@ -1,0 +1,22 @@
+services:
+  tml:
+    build:
+      context: .
+      args:
+        TML_VERSION: ${TML_VERSION:-latest}
+        TML_UID: ${TML_UID:-1000}
+        TML_GID: ${TML_GID:-1000}
+    image: tml-local
+    container_name: tml
+    restart: unless-stopped
+    stop_grace_period: 60s
+    ports:
+      - "${TML_PORT}:${TML_PORT}"
+    volumes:
+      - ./data:/data
+    environment:
+      PORT: "${TML_PORT}"
+      PASSWORD: "${TML_PASSWORD}"
+      WORLDNAME: "ray"
+      DIFFICULTY: "3"
+      MAXPLAYERS: "4"
